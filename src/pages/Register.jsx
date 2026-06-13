@@ -7,9 +7,9 @@ import Navbar from "../components/Navbar";
 const Register = () => {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
+  const [error,setError] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  
   const navigate = useNavigate();
   const location = useLocation();
   const APP_NAME = "Velora";
@@ -21,13 +21,15 @@ const Register = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const user = await registerUser(email, password);
-      await createUserProfile(user, APP_NAME,username);
-      alert("Verification email sent. Please verify before login.");
-      <h1>Please check the junk folder</h1>
-      navigate("/verify");
-    } catch (err) {
-      alert("Registration Error: " + err.message);
+      const result = await registerUser(email, password);
+      if (!result.success) {
+        setError(result.message);
+}
+
+await createUserProfile(result.user, APP_NAME, username);
+navigate('/verify')
+    }catch (err) {
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -45,8 +47,8 @@ const handleGoogleSignUp = async () => {
 
     navigate(from, { replace: true });
   } catch (err) {
-    console.error(err);
-  }
+      setError(err.message);
+    }
 };
 
   return (
@@ -62,20 +64,26 @@ const handleGoogleSignUp = async () => {
             type="text" 
             placeholder="Username" 
             required 
+            autoComplete="off"
             onChange={(e) => setUsername(e.target.value)} 
           />
           <input 
             type="email" 
             placeholder="Email Address" 
             required 
+            autoComplete="off"
             onChange={(e) => setEmail(e.target.value)} 
           />
           <input 
             type="password" 
             placeholder="Password (min 6 chars)" 
             required 
+            autoComplete="new-password"
             onChange={(e) => setPassword(e.target.value)} 
           />
+          {error && (<div className="bg-red-100 text-red-600 p-3 rounded-md mt-2">
+          {error}
+          </div>)}
           
           <button type="submit" className="auth-btn main" disabled={loading}>
             {loading ? "Creating Account..." : "Register"}

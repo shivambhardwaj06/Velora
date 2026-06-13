@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import "./Auth.css";
 const Login = () => {
   const [email, setEmail] = useState("");
+  const [error,setError]=useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
@@ -16,23 +17,23 @@ const Login = () => {
       await actionFn();
       navigate(from, { replace: true });
     } catch (err) {
-      alert(err.message);
+      setError(err.message);
     }
   };
   const handleLogin = async () => {
     try {
       const res = await loginUser(email, password);
 
-      if (!res.user.emailVerified) {
-        alert("Please verify your email first.");
-        return;
-      }
-
+      if (!res.success){
+        setError(res.message);
+      }else{
+        console.log("Logged in :",res.user);
       navigate(from, { replace: true });
-    } catch (err) {
+    } 
+    
+  }catch (err) {
       alert(err.message);
-    }
-  };
+    };}
   return (
     <>
     <Navbar/>
@@ -41,7 +42,9 @@ const Login = () => {
         <h2>Welcome Back</h2>
         <input type="email" placeholder="Email" onChange={(e) => setEmail(e.target.value)} />
         <input type="password" placeholder="Password" onChange={(e) => setPassword(e.target.value)} />
-
+        {error && (<div className="bg-red-100 text-red-600 p-3 rounded-md mt-2">
+          {error}
+          </div>)}
         <button className="auth-btn main" onClick={handleLogin}>Login
         </button>
 

@@ -215,7 +215,7 @@ body {
 }
 
 /* Footer Links */
-.auth-footer,
+.auth-footer
 p {
   margin-top: 1.75rem;
   color: var(--text-secondary);
