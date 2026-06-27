@@ -6,6 +6,7 @@ import Cart from "./pages/Cart";
 import Register from "./pages/Register"
 import Profile from "./pages/Profile";
 import VerifyNotice from "./pages/VerifyNotice";
+import { Adviser } from "./pages/Adviser";
 function App() {
   return (
     <BrowserRouter>
@@ -16,6 +17,7 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/profile" element ={<Profile/>}/>
         <Route path="/verify" element={<VerifyNotice/>}/>
+        <Route path="/ai_adviser" element={<Adviser/>}/>
       </Routes>
     </BrowserRouter>
   );

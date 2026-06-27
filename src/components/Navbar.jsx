@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useProducts } from "../context/ProductContext";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
+import { Adviser } from "../pages/Adviser";
 import "../App.css";
 
 const Navbar = () => {
@@ -24,8 +25,9 @@ const Navbar = () => {
       <div className="nav-links">
         <Link to="/">Shop</Link>
         <Link to="/">New Arrivals</Link>
-        <Link to="/">Best Sellers</Link>
+        {/* <Link to="/">Best Sellers</Link> */}
         <Link to="/">Deals</Link>
+        <Link to='/ai_adviser'>Ai Adviser</Link>
       </div>
 
       <div className="nav-actions">
