@@ -1,6 +1,8 @@
 import { extractRequirements } from "./geminiService";
 import { buildSearchQuery } from "./searchQueryService";
 import { discoverProducts } from "./productDiscoveryService";
+import { searchProducts } from "./productSearchService";
+import { matchProducts } from "../utils/matchProducts";
 
 export const getRecommendations = async (query) => {
 
@@ -29,11 +31,20 @@ export const getRecommendations = async (query) => {
         .trim();
 
     // Step 7
-    const products = JSON.parse(cleanedProducts);
+    const aiProducts = JSON.parse(cleanedProducts);
 
-    return {
-        requirements,
-        searchQuery,
-        products
-    };
+    //Step 8
+    const shoppingProducts = await searchProducts(searchQuery);
+
+
+    const finalProducts = matchProducts(
+    aiProducts,
+    shoppingProducts
+);
+
+return {
+    requirements,
+    searchQuery,
+    products: finalProducts
+};
 };
