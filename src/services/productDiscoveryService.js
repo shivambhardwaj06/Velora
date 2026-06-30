@@ -10,27 +10,29 @@ const model = genAI.getGenerativeModel({
 
 export const discoverProducts = async (searchQuery) => {
   const prompt = `
-You are a technology buying advisor.
+You are an expert technology buying advisor.
 
-Find the 5 best products matching:
-
-${searchQuery}
+Based on the user's requirements, recommend exactly five real products currently available in India.
 
 Return ONLY valid JSON.
 
 [
   {
     "name":"",
-    "price":"",
-    "reason":"",
-    "buyLink":""
+    "reason":""
   }
 ]
 
 Rules:
-- Return exactly 5 products
-- No markdown
-- No explanation outside JSON
+
+- Use official product names.
+- Return products that actually exist.
+- Do not invent model names.
+- Do not include prices.
+- Do not include product links.
+- Do not include ratings.
+- Do not include markdown.
+- Return exactly 5 products.
 `;
 
   const result = await model.generateContent(prompt);
