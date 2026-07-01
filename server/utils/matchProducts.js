@@ -33,32 +33,6 @@ const isSpecsMismatch = (aiName, shoppingName) => {
         }
     }
 
-    // 3. RAM check
-    const rams = ["4gb", "8gb", "16gb", "32gb"];
-    for (const ram of rams) {
-        if (aiSpec.includes(ram)) {
-            for (const otherRam of rams) {
-                if (otherRam !== ram && shopSpec.includes(otherRam)) {
-                    return true;
-                }
-            }
-        }
-    }
-
-    // 4. Storage check
-    const storages = ["256gb", "512gb", "1tb", "1024gb"];
-    for (const storage of storages) {
-        const checkVal = storage === "1024gb" ? "1tb" : storage;
-        if (aiSpec.includes(storage)) {
-            for (const otherStorage of storages) {
-                const otherVal = otherStorage === "1024gb" ? "1tb" : otherStorage;
-                if (otherVal !== checkVal && shopSpec.includes(otherStorage)) {
-                    return true;
-                }
-            }
-        }
-    }
-
     return false;
 };
 

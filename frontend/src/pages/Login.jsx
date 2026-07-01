@@ -20,7 +20,11 @@ const Login = () => {
         setError(result.message);
         return;
       }
-      navigate(from, { replace: true });
+      if (!result.user.emailVerified) {
+        navigate("/verify");
+      } else {
+        navigate(from, { replace: true });
+      }
     } catch (err) {
       setError(err.message);
     }
@@ -34,7 +38,11 @@ const Login = () => {
         setError(res.message);
       }else{
         console.log("Logged in :",res.user);
-        navigate(from, { replace: true });
+        if (!res.user.emailVerified) {
+          navigate("/verify");
+        } else {
+          navigate(from, { replace: true });
+        }
       }
     } catch (err) {
       setError(err.message);

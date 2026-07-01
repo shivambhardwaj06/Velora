@@ -3,10 +3,20 @@ import Navbar from "../components/Navbar";
 import { auth } from "../firebase/firebase";
 import api from "../services/api";
 import "./Adviser.css";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 export const Adviser = () => {
+    const { user } = useAuth();
+    const navigate = useNavigate();
     const [query, setQuery] = useState("");
     const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        if (!user) {
+            navigate("/login", { state: { from: "/ai_adviser" } });
+        }
+    }, [user, navigate]);
 
     const [requirements, setRequirements] = useState(null);
     const [searchQuery, setSearchQuery] = useState("");

@@ -4,14 +4,17 @@ import Navbar from "../components/Navbar";
 import { useEffect } from "react";
 import { auth } from "../firebase/firebase";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 const VerifyNotice = () => {
   const navigate = useNavigate();
+  const { reloadUser } = useAuth();
   useEffect(()=>{
     const interval = setInterval(async()=>{
       if(!auth.currentUser) return;
       await auth.currentUser.reload();
       if(auth.currentUser.emailVerified){
         clearInterval(interval);
+        await reloadUser();
         navigate("/");
       }
     },3000);
