@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 
 import advisorRoutes from "./routes/advisorRoutes.js";
+import dealsRoutes from "./routes/dealsRoutes.js";
 
 const app = express();
 
@@ -40,6 +41,7 @@ app.get("/", (req, res) => {
 */
 
 app.use("/api/advisor", advisorRoutes);
+app.use("/api/deals", dealsRoutes);
 
 /*
 |--------------------------------------------------------------------------
